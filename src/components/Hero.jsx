@@ -33,13 +33,12 @@ function Hero() {
         </p>
 
         <p className="mt-4 text-xl text-neutral-600 dark:text-neutral-400 sm:text-2xl">
-          Desarrollador Web Full-Stack en formación
+          Desarrollador de Aplicaciones Web Full-Stack
         </p>
 
         <p className="mx-auto mt-6 max-w-xl leading-relaxed text-neutral-600 dark:text-neutral-400">
-          Estudiante de 2º de DAW. Construyo aplicaciones web modernas con
-          React, TypeScript y Tailwind CSS, y me apasiona llevar las ideas del
-          diseño en Figma al código.
+          Construyo aplicaciones web modernas con React, TypeScript y Tailwind
+          CSS, y me apasiona llevar las ideas del diseño en Figma al código.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">

@@ -1,8 +1,8 @@
 import SectionHeading from './ui/SectionHeading'
 
 const stats = [
-  { value: '10+', label: 'Proyectos publicados' },
-  { value: '2º', label: 'Curso de DAW' },
+  { value: '15+', label: 'Repositorios en GitHub' },
+  { value: 'DAW', label: 'Titulado' },
   { value: 'Full-Stack', label: 'Frontend y Backend' },
 ]
 
@@ -22,10 +22,10 @@ function About() {
 
           <div className="space-y-5 leading-relaxed text-neutral-600 dark:text-neutral-400">
             <p>
-              Soy estudiante de Desarrollo de Aplicaciones Web (DAW) en mi
-              segundo curso, con una base sólida en JavaScript y TypeScript y
-              experiencia práctica en React, Tailwind CSS y Three.js. También
-              he trabajado con Java y Laravel en el lado del servidor.
+              Soy Técnico Superior en Desarrollo de Aplicaciones Web (DAW),
+              con una base sólida en JavaScript y TypeScript y experiencia
+              práctica en React, Tailwind CSS y Three.js. También trabajo con
+              Java y Laravel en el lado del servidor.
             </p>
             <p>
               Actualmente desarrollo JHS, una plataforma real para la Cofradía
@@ -34,8 +34,8 @@ function About() {
               tienda oficial.
             </p>
             <p>
-              Busco mis primeras prácticas y oportunidades para seguir
-              creciendo como desarrollador.
+              Estoy abierto a nuevas oportunidades y proyectos donde seguir
+              aportando y creciendo como desarrollador.
             </p>
           </div>
         </div>
