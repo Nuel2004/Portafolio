@@ -1,19 +1,198 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  --color-brand-400: #1eeb7c;
-  --color-brand-500: #21c534;
-  --color-brand-600: #16942a;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-sans: "Inter", sans-serif;
+  --color-night: #140f2a;
+  --color-night-2: #1d1640;
+  --color-ink: #f4f1ff;
+  --color-mist: #b7aedb;
+  --color-violet: #7b5cff;
+  --color-magenta: #f0479a;
+  --color-coral: #ff7a45;
+  --color-saffron: #ffc24b;
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--color-night);
 }
 
 body {
-  @apply bg-neutral-50 text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100;
+  @apply bg-night text-ink antialiased;
+  font-optical-sizing: auto;
+}
+
+::selection {
+  background: var(--color-magenta);
+  color: var(--color-night);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-saffron);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Degradado "atardecer" reutilizable */
+.text-sunset {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-saffron) 0%,
+    var(--color-coral) 17%,
+    var(--color-magenta) 33%,
+    var(--color-violet) 50%,
+    var(--color-magenta) 67%,
+    var(--color-coral) 83%,
+    var(--color-saffron) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-sunset {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-violet),
+    var(--color-magenta),
+    var(--color-coral),
+    var(--color-saffron)
+  );
+}
+
+/* Grano sutil sobre todo el fondo */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Hero ---------- */
+@keyframes line-in {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sheen {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -6%, 0) scale(1.08);
+  }
+}
+
+.hero-line.hero-name {
+  transform: translateY(105%);
+  animation:
+    line-in 1100ms var(--ease-out-expo) forwards,
+    sheen 9s linear infinite;
+}
+
+.hero-name {
+  animation: sheen 9s linear infinite;
+}
+
+.hero-fade {
+  opacity: 0;
+  animation: fade-up 700ms var(--ease-out-quart) forwards;
+}
+
+.blob {
+  animation: drift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ---------- Cinta de tecnologías ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---------- Aparición al hacer scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 800ms var(--ease-out-quart),
+    transform 800ms var(--ease-out-quart);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Botones: respuesta al pulsar */
+.press {
+  transition: transform 150ms ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-line.hero-name {
+    animation: none;
+    transform: none;
+  }
+  .hero-fade {
+    animation: none;
+    opacity: 1;
+  }
+  .hero-name,
+  .blob,
+  .marquee-track {
+    animation: none;
+  }
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+  .press {
+    transition: none;
+  }
 }

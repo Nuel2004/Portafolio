@@ -1,63 +1,77 @@
-import SectionHeading from './ui/SectionHeading'
+import { useRef } from 'react'
+import useScrollProgress from '../hooks/useScrollProgress'
+import Reveal from './ui/Reveal'
 
-const stats = [
-  { value: '15+', label: 'Repositorios en GitHub' },
-  { value: 'DAW', label: 'Titulado' },
-  { value: 'Full-Stack', label: 'Frontend y Backend' },
+const statement =
+  'Me gusta construir cosas que la gente usa de verdad. He creado la web de la cofradía Jesús Salvador de Montijo, desde el GPS de la procesión hasta la tienda online, y cuido cada detalle de la interfaz tanto como el código que la sostiene.'
+
+const path = [
+  {
+    when: 'Titulado en 2026',
+    title: 'Técnico Superior en Desarrollo de Aplicaciones Web',
+    place: 'IES Albarregas, Mérida',
+  },
+  {
+    when: 'Mar – Jun 2026',
+    title: 'Prácticas como desarrollador full-stack',
+    place: 'Veyve, Badajoz',
+    detail: 'Front y back del nuevo creador de viajes con Laravel 12, React, Inertia y PostgreSQL, en un equipo de cuatro.',
+  },
+  {
+    when: '2026 – ahora',
+    title: 'Especialización en Inteligencia Artificial y Big Data',
+    place: 'IES Albarregas, Mérida',
+  },
 ]
 
-function About() {
+function LitStatement() {
+  const ref = useRef(null)
+  const words = statement.split(' ')
+
+  useScrollProgress(ref, (p) => {
+    const spans = ref.current?.children
+    if (!spans) return
+    const lit = p * spans.length
+    for (let i = 0; i < spans.length; i++) {
+      const t = Math.min(1, Math.max(0, lit - i))
+      spans[i].style.opacity = String(0.18 + t * 0.82)
+    }
+  })
+
   return (
-    <section id="sobre-mi" className="scroll-mt-24 py-24">
-      <div className="mx-auto max-w-6xl px-4">
-        <SectionHeading eyebrow="Sobre mí" title="¿Quién soy?" />
+    <p
+      ref={ref}
+      className="text-[clamp(1.75rem,4.2vw,3.5rem)] font-semibold leading-[1.12] tracking-[-0.02em]"
+    >
+      {words.map((w, i) => (
+        <span key={i} style={{ opacity: 0.18, transition: 'opacity 120ms linear' }}>
+          {w}{' '}
+        </span>
+      ))}
+    </p>
+  )
+}
 
-        <div className="grid items-start gap-10 md:grid-cols-[auto_1fr]">
-          {/* Avatar: sustituir por <img src="..." alt="Manuel Rodas" className="h-40 w-40 rounded-full object-cover" /> cuando haya foto */}
-          <div className="mx-auto flex h-40 w-40 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-400 shadow-lg shadow-brand-500/20 md:mx-0">
-            <span className="font-display text-5xl font-bold text-neutral-950">
-              MR
-            </span>
-          </div>
-
-          <div className="space-y-5 leading-relaxed text-neutral-600 dark:text-neutral-400">
-            <p>
-              Soy Técnico Superior en Desarrollo de Aplicaciones Web (DAW),
-              con una base sólida en JavaScript y TypeScript y experiencia
-              práctica en React, Tailwind CSS y Three.js. También trabajo con
-              Java y Laravel en el lado del servidor.
-            </p>
-            <p>
-              Actualmente desarrollo JHS, una plataforma real para la Cofradía
-              Jesús Salvador de los Hombres de Montijo (Badajoz), con gestión
-              de hermanos, seguimiento GPS de la procesión en tiempo real y
-              tienda oficial.
-            </p>
-            <p>
-              Estoy abierto a nuevas oportunidades y proyectos donde seguir
-              aportando y creciendo como desarrollador.
-            </p>
-          </div>
+export default function About() {
+  return (
+    <section id="sobre-mi" className="scroll-mt-20 py-28 sm:py-40">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <h2 className="mb-10 text-xl text-mist">Sobre mí</h2>
+        <div className="max-w-5xl">
+          <LitStatement />
         </div>
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-3">
-          {stats.map(({ value, label }) => (
-            <div
-              key={label}
-              className="rounded-xl border border-neutral-200 bg-white/50 p-6 text-center dark:border-neutral-800 dark:bg-neutral-900/50"
-            >
-              <p className="font-display text-3xl font-bold text-brand-500">
-                {value}
-              </p>
-              <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
-                {label}
-              </p>
-            </div>
+        <ol className="mt-24 grid gap-px overflow-hidden rounded-3xl bg-ink/10 md:grid-cols-3">
+          {path.map((step, i) => (
+            <Reveal as="li" key={step.title} delay={i * 120} className="bg-night p-7 sm:p-9">
+              <p className="text-sunset inline-block text-lg font-semibold">{step.when}</p>
+              <h3 className="mt-4 text-2xl font-semibold leading-tight">{step.title}</h3>
+              <p className="mt-2 text-mist">{step.place}</p>
+              {step.detail && <p className="mt-4 leading-relaxed text-ink/75">{step.detail}</p>}
+            </Reveal>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )
 }
-
-export default About

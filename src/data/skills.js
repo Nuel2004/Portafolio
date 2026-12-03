@@ -12,6 +12,7 @@ import {
   SiGithub,
   SiFigma,
   SiVite,
+  SiObsidian,
 } from 'react-icons/si'
 import { FaJava } from 'react-icons/fa'
 
@@ -43,6 +44,7 @@ export const skillGroups = [
       { name: 'GitHub', icon: SiGithub },
       { name: 'Figma', icon: SiFigma },
       { name: 'Vite', icon: SiVite },
+      { name: 'Obsidian', icon: SiObsidian },
     ],
   },
 ]

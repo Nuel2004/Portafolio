@@ -1,89 +1,138 @@
-import { FiArrowDown } from 'react-icons/fi'
-import { socialLinks } from '../data/social'
+import { useEffect, useRef } from 'react'
+import { FiArrowDown, FiGithub, FiMail } from 'react-icons/fi'
+import { email, githubUrl } from '../data/social'
 
-function Hero() {
+export default function Hero() {
+  const sectionRef = useRef(null)
+
+  // El halo de color sigue al puntero (solo con ratón y sin "reducir movimiento")
+  useEffect(() => {
+    const el = sectionRef.current
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!el || !fine || reduce) return undefined
+    let frame = 0
+    let x = 0.5
+    let y = 0.4
+    const apply = () => {
+      frame = 0
+      el.style.setProperty('--mx', `${x * 100}%`)
+      el.style.setProperty('--my', `${y * 100}%`)
+      el.style.setProperty('--px', `${(x - 0.5) * 40}px`)
+      el.style.setProperty('--py', `${(y - 0.5) * 40}px`)
+    }
+    const onMove = (e) => {
+      const r = el.getBoundingClientRect()
+      x = (e.clientX - r.left) / r.width
+      y = (e.clientY - r.top) / r.height
+      if (!frame) frame = requestAnimationFrame(apply)
+    }
+    el.addEventListener('pointermove', onMove)
+    return () => {
+      el.removeEventListener('pointermove', onMove)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
+
   return (
     <section
       id="inicio"
-      className="relative flex min-h-[90vh] items-center overflow-hidden scroll-mt-24"
+      ref={sectionRef}
+      className="relative isolate flex min-h-[100svh] items-end overflow-hidden pb-16 pt-32 sm:items-center sm:pb-24"
+      style={{ '--mx': '50%', '--my': '40%', '--px': '0px', '--py': '0px' }}
     >
-      {/* Glow decorativo de fondo */}
-      <div
-        className="pointer-events-none absolute -top-32 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-brand-500/10 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute bottom-0 -right-40 h-96 w-96 rounded-full bg-brand-400/10 blur-3xl"
-        aria-hidden="true"
-      />
+      {/* Fondo: manchas de color en movimiento + foco que sigue al ratón */}
+      <div className="absolute inset-0 -z-10" aria-hidden="true">
+        <div
+          className="absolute inset-0 transition-transform duration-700 ease-out"
+          style={{ transform: 'translate3d(var(--px), var(--py), 0)' }}
+        >
+          <div className="blob absolute -left-[10%] top-[5%] h-[55vmax] w-[55vmax] rounded-full bg-violet/45 blur-[90px]" />
+          <div
+            className="blob absolute right-[-15%] top-[20%] h-[45vmax] w-[45vmax] rounded-full bg-magenta/35 blur-[90px]"
+            style={{ animationDelay: '-5s' }}
+          />
+          <div
+            className="blob absolute bottom-[-25%] left-[30%] h-[40vmax] w-[40vmax] rounded-full bg-coral/30 blur-[90px]"
+            style={{ animationDelay: '-9s' }}
+          />
+        </div>
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(600px circle at var(--mx) var(--my), rgba(255,194,75,0.16), transparent 60%)',
+          }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-night" />
+      </div>
 
-      <div className="relative mx-auto w-full max-w-6xl px-4 py-24 text-center">
-        <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-brand-500">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+        <p className="hero-fade text-lg text-mist sm:text-xl" style={{ animationDelay: '80ms' }}>
           Hola, soy
         </p>
 
-        <h1 className="font-display text-5xl font-bold leading-tight sm:text-6xl md:text-7xl">
-          <span className="bg-gradient-to-r from-brand-500 to-brand-400 bg-clip-text text-transparent">
-            Manuel Rodas
+        <h1 className="mt-2 font-extrabold leading-[0.88] tracking-[-0.045em] text-[clamp(4.5rem,19vw,17rem)]">
+          <span className="block overflow-hidden pb-[0.04em]">
+            <span className="hero-line text-sunset hero-name block" style={{ animationDelay: '150ms' }}>
+              Manuel
+            </span>
+          </span>
+          <span className="block overflow-hidden pb-[0.06em] pl-[8vw]">
+            <span
+              className="hero-line text-sunset hero-name block"
+              style={{ animationDelay: '300ms, -2s' }}
+            >
+              Rodas
+            </span>
           </span>
         </h1>
 
-        <p className="mt-3 font-mono text-sm text-neutral-500 dark:text-neutral-500">
-          @Nuel2004
-        </p>
-
-        <p className="mt-4 text-xl text-neutral-600 dark:text-neutral-400 sm:text-2xl">
-          Desarrollador de Aplicaciones Web Full-Stack
-        </p>
-
-        <p className="mx-auto mt-6 max-w-xl leading-relaxed text-neutral-600 dark:text-neutral-400">
-          Construyo aplicaciones web modernas con React, TypeScript y Tailwind
-          CSS, y me apasiona llevar las ideas del diseño en Figma al código.
-        </p>
-
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="#proyectos"
-            className="rounded-full bg-gradient-to-r from-brand-500 to-brand-400 px-7 py-3 font-semibold text-neutral-950 transition hover:shadow-lg hover:shadow-brand-500/30"
+        <div className="mt-10 grid gap-8 sm:mt-14 md:grid-cols-[1fr_auto] md:items-end">
+          <p
+            className="hero-fade max-w-xl text-xl leading-snug text-ink/90 sm:text-2xl"
+            style={{ animationDelay: '750ms' }}
           >
-            Ver proyectos
-          </a>
-          <a
-            href="#contacto"
-            className="rounded-full border border-neutral-300 px-7 py-3 font-semibold text-neutral-700 transition hover:border-brand-500 hover:text-brand-500 dark:border-neutral-700 dark:text-neutral-300 dark:hover:border-brand-400 dark:hover:text-brand-400"
-          >
-            Contáctame
-          </a>
-        </div>
+            Desarrollador web full-stack en Extremadura. Convierto ideas en
+            aplicaciones rápidas, cuidadas y fáciles de usar, del diseño en Figma
+            al despliegue.
+          </p>
 
-        <div className="mt-10 flex items-center justify-center gap-5">
-          {socialLinks.map(({ name, url, icon: Icon }) => {
-            const isMailto = url.startsWith('mailto:')
-            return (
-              <a
-                key={name}
-                href={url}
-                aria-label={name}
-                target={isMailto ? undefined : '_blank'}
-                rel={isMailto ? undefined : 'noreferrer'}
-                className="text-2xl text-neutral-500 transition hover:text-brand-500 dark:text-neutral-400 dark:hover:text-brand-400"
-              >
-                <Icon />
-              </a>
-            )
-          })}
+          <div className="hero-fade flex flex-wrap items-center gap-3" style={{ animationDelay: '900ms' }}>
+            <a
+              href="#proyectos"
+              className="press bg-sunset rounded-full px-7 py-3.5 text-lg font-semibold text-night shadow-[0_10px_40px_-10px_rgba(240,71,154,0.7)]"
+            >
+              Ver proyectos
+            </a>
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub de Manuel Rodas"
+              className="press grid h-13 w-13 place-items-center rounded-full border border-ink/20 text-xl text-ink transition-colors hover:border-ink/60"
+            >
+              <FiGithub />
+            </a>
+            <a
+              href={`mailto:${email}`}
+              aria-label="Enviar un email a Manuel Rodas"
+              className="press grid h-13 w-13 place-items-center rounded-full border border-ink/20 text-xl text-ink transition-colors hover:border-ink/60"
+            >
+              <FiMail />
+            </a>
+          </div>
         </div>
-
-        <a
-          href="#sobre-mi"
-          aria-label="Ir a la sección Sobre mí"
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 text-neutral-400 transition hover:text-brand-500 dark:text-neutral-600 dark:hover:text-brand-400"
-        >
-          <FiArrowDown className="animate-bounce text-2xl" />
-        </a>
       </div>
+
+      <a
+        href="#sobre-mi"
+        aria-label="Bajar a Sobre mí"
+        className="hero-fade absolute bottom-6 right-6 hidden h-12 w-12 place-items-center rounded-full border border-ink/20 text-mist transition-colors hover:text-ink sm:grid"
+        style={{ animationDelay: '1100ms' }}
+      >
+        <FiArrowDown className="text-xl" />
+      </a>
     </section>
   )
 }
-
-export default Hero

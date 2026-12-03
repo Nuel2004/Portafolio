@@ -1,25 +1,15 @@
-import useInView from '../../hooks/useInView';
+import useInView from '../../hooks/useInView'
 
-const prefersReducedMotion =
-  typeof window !== 'undefined' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-export default function Reveal({ children, delay = 0, className = '' }) {
-  const [ref, inView] = useInView();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
+export default function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }) {
+  const [ref, inView] = useInView()
   return (
-    <div
+    <Tag
       ref={ref}
-      className={`transition-all duration-700 ease-out ${
-        inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-      } ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
+      className={`reveal ${inView ? 'is-visible' : ''} ${className}`}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      {...rest}
     >
       {children}
-    </div>
-  );
+    </Tag>
+  )
 }
